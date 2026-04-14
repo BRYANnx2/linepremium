@@ -1,0 +1,402 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINE PREMIUM STORE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0a0a0a;color:#fff;line-height:1.6}
+
+/* HEADER */
+header{
+position:fixed;top:0;width:100%;z-index:1000;
+display:flex;justify-content:space-between;align-items:center;
+padding:20px 40px;background:rgba(0,0,0,.9);backdrop-filter:blur(20px);
+border-bottom:1px solid #1a1a1a;box-shadow:0 2px 20px rgba(0,0,0,.5);
+}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;letter-spacing:4px;font-weight:400}
+nav{display:flex;gap:30px;align-items:center}
+nav button{
+background:none;border:none;color:#aaa;font-size:14px;font-weight:500;cursor:pointer;
+transition:all .3s ease;padding:8px 0;position:relative
+}
+nav button:hover{color:#fff}
+nav button:hover::after{
+content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:#fff
+}
+.cart{
+width:48px;height:48px;background:linear-gradient(135deg,#fff 0%,#f0f0f0 100%);
+color:#000;border:none;border-radius:12px;
+display:flex;align-items:center;justify-content:center;cursor:pointer;
+font-size:18px;box-shadow:0 4px 20px rgba(255,255,255,.2);
+transition:all .3s ease
+}
+.cart:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,255,255,.3)}
+
+/* ANNOUNCEMENT */
+.announcement{
+position:fixed;top:70px;width:100%;z-index:999;
+background:linear-gradient(135deg,#fff 0%,#f8f8f8 100%);
+color:#000;font-size:13px;font-weight:500;
+padding:10px 20px;text-align:center;
+animation:slide 15s linear infinite;
+box-shadow:0 2px 10px rgba(0,0,0,.1)
+}
+@keyframes slide{
+0%{transform:translateX(100%)}
+100%{transform:translateX(-100%)}
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;align-items:center;justify-content:center;
+text-align:center;position:relative;
+background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.3)), 
+url('https://images.unsplash.com/photo-1523398002811-999ca8dec234') center/cover;
+}
+.hero::before{
+content:'';position:absolute;inset:0;
+background:radial-gradient(circle at center,rgba(255,255,255,.1) 0%,transparent 70%)
+}
+.hero-content{
+position:relative;z-index:2;
+max-width:700px;padding:0 20px
+}
+.hero h1{
+font-family:'Cormorant Garamond',serif;
+font-size:clamp(48px,8vw,80px);font-weight:300;letter-spacing:6px;
+margin-bottom:20px;text-shadow:0 4px 20px rgba(0,0,0,.8)
+}
+.hero p{color:#ddd;font-size:18px;margin:30px 0 40px;font-weight:300}
+.btn{
+padding:16px 40px;border:none;cursor:pointer;
+font-size:13px;font-weight:500;letter-spacing:2px;
+border-radius:4px;transition:all .3s ease;
+position:relative;overflow:hidden
+}
+.btn-primary{
+background:linear-gradient(135deg,#fff 0%,#f0f0f0 100%);
+color:#000;box-shadow:0 4px 20px rgba(255,255,255,.3)
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(255,255,255,.4)}
+.btn-outline{border:1px solid #fff;background:rgba(255,255,255,.1);color:#fff;backdrop-filter:blur(10px)}
+.btn-outline:hover{background:rgba(255,255,255,.2)}
+
+/* PRODUCTS */
+.section{padding:120px 40px 80px}
+.section-title{
+font-family:'Cormorant Garamond',serif;font-size:36px;text-align:center;
+margin-bottom:60px;letter-spacing:3px
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px
+}
+.card{
+background:#111;cursor:pointer;border-radius:16px;
+overflow:hidden;transition:all .4s ease;
+border:1px solid #222;box-shadow:0 8px 30px rgba(0,0,0,.3)
+}
+.card:hover{
+transform:translateY(-12px);box-shadow:0 20px 50px rgba(0,0,0,.5);
+border-color:#444
+}
+.card img{
+width:100%;height:340px;object-fit:cover;
+transition:all .5s ease
+}
+.card:hover img{transform:scale(1.08)}
+.card-body{padding:30px 25px;text-align:center}
+.card h3{
+font-size:16px;font-weight:500;margin-bottom:12px;
+font-family:'Cormorant Garamond',serif;letter-spacing:1px
+}
+.card .price{
+font-size:24px;font-weight:600;color:#fff;
+text-shadow:0 2px 10px rgba(0,0,0,.5)
+}
+.card .category{
+font-size:12px;color:#888;margin-bottom:8px;text-transform:uppercase;
+letter-spacing:1px
+}
+
+/* CART */
+.cart-panel{
+display:none;position:fixed;top:80px;right:20px;
+width:380px;max-height:80vh;background:#111;
+border-radius:20px;border:1px solid #333;
+box-shadow:0 20px 60px rgba(0,0,0,.8);z-index:1000;
+overflow:hidden;transform:translateX(400px);
+transition:all .4s cubic-bezier(0.25,0.46,0.45,0.94)
+}
+.cart-panel.active{display:block;transform:translateX(0)}
+.cart-header{
+padding:25px 25px 20px;background:linear-gradient(135deg,#222 0%,#111 100%);
+border-bottom:1px solid #333
+}
+.cart-title{font-size:20px;font-weight:600;margin-bottom:10px}
+.cart-count{color:#888;font-size:14px}
+.cart-items{padding:20px;max-height:400px;overflow-y:auto}
+.cart-empty{text-align:center;color:#888;padding:40px 20px}
+.cart-item{
+display:flex;gap:15px;padding:20px 0;border-bottom:1px solid #333;
+animation:slideIn .3s ease
+}
+.cart-item:last-child{border-bottom:none}
+.cart-item img{width:70px;height:70px;object-fit:cover;border-radius:8px}
+.cart-item-info{flex:1}
+.cart-item-title{font-weight:500;margin-bottom:5px}
+.cart-item-price{font-size:18px;font-weight:600;color:#fff}
+.cart-total{
+padding:25px;border-top:1px solid #333;background:#111;
+position:sticky;bottom:0
+}
+.total-price{font-size:24px;font-weight:600;margin-bottom:20px}
+@keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+
+/* ADMIN */
+.admin{
+display:none;position:fixed;inset:0;background:rgba(0,0,0,.98);
+backdrop-filter:blur(20px);z-index:9999;
+padding:40px;overflow:auto
+}
+.admin.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.admin-container{
+background:#111;border-radius:20px;padding:40px;max-width:500px;width:90%;
+box-shadow:0 20px 60px rgba(0,0,0,.8);border:1px solid #333
+}
+.admin h2{
+font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:30px;
+text-align:center;letter-spacing:2px
+}
+.input-group{margin-bottom:20px}
+.input{
+width:100%;padding:15px;background:#222;border:1px solid #444;
+color:#fff;border-radius:8px;font-size:14px;
+transition:all .3s ease
+}
+.input:focus{outline:none;border-color:#666;background:#333;box-shadow:0 0 0 3px rgba(255,255,255,.1)}
+.input::placeholder{color:#888}
+.admin-buttons{display:flex;gap:15px;justify-content:center;margin-top:20px}
+.admin-close{position:absolute;top:20px;right:20px;background:none;border:none;
+color:#fff;font-size:24px;cursor:pointer;padding:10px}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+header{padding:15px 20px}
+nav{gap:20px}
+.section{padding:100px 20px 60px}
+}
+
+@media(max-width:768px){
+header{padding:15px;flex-direction:column;gap:15px;padding-bottom:10px}
+.logo{font-size:24px}
+nav{flex-wrap:wrap;gap:15px;justify-content:center}
+.announcement{top:140px;font-size:12px;padding:8px 15px}
+.hero h1{font-size:48px;letter-spacing:3px}
+.hero p{font-size:16px}
+.section{padding:100px 15px 40px}
+.grid{gap:15px}
+.card{margin-bottom:15px}
+.cart-panel{right:10px;width:calc(100vw - 40px);top:160px;max-height:calc(100vh - 180px)}
+footer{grid-template-columns:1fr;gap:30px;text-align:center;padding:40px 20px}
+.admin{padding:20px}
+.admin-container{padding:30px}
+.admin-buttons{flex-direction:column}
+}
+
+@media(max-width:480px){
+.btn{padding:14px 30px;font-size:12px}
+.grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">🚚 FRETE GRÁTIS • 💰 PIX 5% OFF • 📦 ENTREGA EM TODO BRASIL</div>
+
+<header>
+<div class="logo">LINE</div>
+<nav>
+<button onclick="filterProducts('all')" class="active">Todos</button>
+<button onclick="filterProducts('bone')">Bonés</button>
+<button onclick="filterProducts('camiseta')">Camisetas</button>
+</nav>
+<button class="cart" onclick="toggleCart()" id="cartBtn">🛒 <span id="cartCount">0</span></button>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<h1>ESTILO QUE DEFINE</h1>
+<p>Minimalismo, atitude e exclusividade em cada peça</p>
+<button class="btn btn-primary" onclick="scrollToProducts()">EXPLORAR COLEÇÃO</button>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">COLEÇÃO EXCLUSIVA</h2>
+<div class="grid" id="products"></div>
+</section>
+
+<!-- CART PANEL -->
+<div class="cart-panel" id="cartPanel">
+<div class="cart-header">
+<div class="cart-title">Meu Carrinho</div>
+<div class="cart-count" id="cartCountHeader">0 itens</div>
+</div>
+<div class="cart-items" id="cartItems"></div>
+<div class="cart-total">
+<div class="total-price" id="cartTotal">R$ 0,00</div>
+<button class="btn btn-primary" style="width:100%">FINALIZAR COMPRA</button>
+</div>
+</div>
+
+<footer>
+<div>
+<h2>LINE</h2>
+<p>Marca premium focada em estética minimalista e qualidade superior.</p>
+<p style="margin-top:10px;color:#666">© 2024 LINE. Todos os direitos reservados.</p>
+</div>
+<div>
+<h3 style="margin-bottom:15px;font-size:16px">Produtos</h3>
+<p>Bonés Premium</p>
+<p>Camisetas Oversized</p>
+<p>Mais em breve</p>
+</div>
+<div>
+<h3 style="margin-bottom:15px;font-size:16px">Contato</h3>
+<p>📱 WhatsApp</p>
+<p>📸 @linepremium</p>
+<p>✉️ contato@linepremium.com</p>
+</div>
+</footer>
+
+<!-- ADMIN PANEL -->
+<div class="admin" id="admin">
+<button class="admin-close" onclick="toggleAdmin()">&times;</button>
+<div class="admin-container">
+<h2>🔧 Painel Admin</h2>
+<div class="input-group">
+<input class="input" placeholder="Nome do produto" id="productName">
+</div>
+<div class="input-group">
+<input class="input" type="number" placeholder="Preço (R$)" id="productPrice">
+</div>
+<div class="input-group">
+<select class="input" id="productCategory">
+<option value="bone">Boné</option>
+<option value="camiseta">Camiseta</option>
+</select>
+</div>
+<div class="input-group">
+<input class="input" placeholder="URL da imagem" id="productImage">
+</div>
+<div class="admin-buttons">
+<button class="btn btn-primary" onclick="addProduct()">➕ Adicionar Produto</button>
+<button class="btn btn-outline" onclick="toggleAdmin()">❌ Fechar</button>
+</div>
+</div>
+</div>
+
+<script>
+let products = [
+    {id:1,name:"Boné Premium Black",price:129.90,category:"bone",image:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400&h=340&fit=crop"},
+    {id:2,name:"Boné Supreme White",price:149.90,category:"bone",image:"https://images.unsplash.com/photo-1596560546908-8e17d3a9fd91?w=400&h=340&fit=crop"},
+    {id:3,name:"Camiseta Oversized Black",price:179.90,category:"camiseta",image:"https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=400&h=340&fit=crop"},
+    {id:4,name:"Camiseta Minimal White",price:169.90,category:"camiseta",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=340&fit=crop"},
+    {id:5,name:"Boné Logo Gold",price:139.90,category:"bone",image:"https://images.unsplash.com/photo-1602293589934-0e59b5796d58?w=400&h=340&fit=crop"},
+    {id:6,name:"Camiseta Street Black",price:189.90,category:"camiseta",image:"https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=400&h=340&fit=crop"}
+];
+
+let cart = [];
+let currentFilter = 'all';
+
+function renderProducts(productsToRender = products) {
+    const grid = document.getElementById('products');
+    grid.innerHTML = '';
+    
+    productsToRender.forEach(product => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.onclick = () => addToCart(product);
+        card.innerHTML = `
+            <img src="${product.image}" alt="${product.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x340/222/666?text=LINE'">
+            <div class="card-body">
+                <div class="category">${product.category === 'bone' ? 'BONÉ' : 'CAMISETA'}</div>
+                <h3>${product.name}</h3>
+                <div class="price">R$ ${product.price.toFixed(2).replace('.', ',')}</div>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+function filterProducts(category) {
+    currentFilter = category;
+    document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    if (category === 'all') {
+        renderProducts();
+    } else {
+        const filtered = products.filter(p => p.category === category);
+        renderProducts(filtered);
+    }
+}
+
+function addToCart(product) {
+    const existingItem = cart.find(item => item.id === product.id);
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({...product, quantity: 1});
+    }
+    updateCartUI();
+    showNotification(`${product.name} adicionado ao carrinho!`);
+}
+
+function updateCartUI() {
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    document.getElementById('cartCount').textContent = totalItems;
+    document.getElementById('cartCountHeader').textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'itens'}`;
+    
+    const cartItemsEl = document.getElementById('cartItems');
+    if (cart.length === 0) {
+        cartItemsEl.innerHTML = '<div class="cart-empty">Seu carrinho está vazio 😢</div>';
+    } else {
+        cartItemsEl.innerHTML = cart.map(item => `
+            <div class="cart-item">
+                <img src="${item.image}" alt="${item.name}">
+                <div class="cart-item-info">
+                    <div class="cart-item-title">${item.name}</div>
+                    <div class="cart-item-price">R$ ${item.price.toFixed(2).replace('.', ',')} x ${item.quantity}</div>
+                </div>
+            </div>
+        `).join('');
+    }
+    
+    const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    document.getElementById('cartTotal').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+}
+
+function toggleCart() {
+    const cartPanel = document.getElementById('cartPanel');
+    cartPanel.classList.toggle('active');
+}
+
+function toggleAdmin() {
+    const admin = document.getElementById('admin');
+    admin.classList.toggle('active');
+}
+
+function addProduct() {
+    const name = document.getElementById('productName').value.trim();
+    const price = parseFloat(document.getElementById('productPrice').value
